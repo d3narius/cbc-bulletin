@@ -113,8 +113,10 @@
     const weekly = h('section', h('h2.b-h2', 'Weekly'),
       ...church.weekly.map(w => row(w.day, w.event, w.details)));
 
-    const body = h('div.b-body', schedule, speakers, weekly, h('p.b-footnote', church.footnote));
-    const page = h('div.page.page-front', header, body);
+    const body = h('div.b-body', schedule, speakers, weekly);
+    // The footnote is a page footer: it stays at the bottom however full the page is.
+    const foot = h('p.b-footnote', church.footnote);
+    const page = h('div.page.page-front', header, body, foot);
     page.setAttribute('aria-label', 'Front');
     return page;
   }
@@ -155,15 +157,19 @@
       ...deacons.map(d => h('div', d.name.trim(), filled(d.role) ? h('span.m', ' · ' + d.role.trim()) : null)),
       h('div.b-email', church.deaconsEmail)));
 
+    // QR code with its label underneath, so it is clear it links to the sermons.
     const qrBox = h('div.b-qr');
     if (window.qrcode && church.sermons && church.sermons.url) qrBox.append(qrCode(church.sermons.url));
+    const qrCol = h('div.b-qr-col', qrBox,
+      h('div.b-qr-label', 'Sermons'),
+      h('div.b-qr-link', church.sermons.label));
 
     const footer = h('div.b-footer',
       h('div.b-contact', logo(),
         h('div', church.address),
         h('div', church.website),
-        h('div', 'Zoom ID ' + church.zoomId + ' · Sermons: ' + church.sermons.label)),
-      qrBox,
+        h('div', 'Zoom ID ' + church.zoomId)),
+      qrCol,
       h('p.b-health', church.healthNote));
 
     const page = h('div.page.page-back', top, footer);

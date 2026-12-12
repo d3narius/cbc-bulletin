@@ -1,5 +1,7 @@
 # CBC Bulletin maker
 
+**Open it here: https://d3narius.github.io/cbc-bulletin/**
+
 A single web page that makes the monthly bulletin for Community Bible Chapel.
 It prints as half-letter, two copies side by side on a letter sheet.
 
