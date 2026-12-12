@@ -1,0 +1,24 @@
+/* Print styles. The page size comes from named pages, so switching between
+   the two layouts needs no stylesheet changes.
+   - 2 copies: landscape letter. Page 1 = two fronts, page 2 = two backs.
+     Print double-sided, flip on short edge, then cut down the middle.
+   - Single copy: two half-letter pages (for emailing or posting online). */
+@page { margin: 0; }
+@page twoup { size: 11in 8.5in; margin: 0; }
+@page single { size: 5.5in 8.5in; margin: 0; }
+
+html, body { margin: 0; background: #FFFFFF; }
+body > *:not(.print-root) { display: none !important; }
+.print-root { display: block !important; }
+
+.sheet { page: twoup; width: 11in; height: 8.5in; display: flex; position: relative; overflow: hidden; break-after: page; }
+.sheet .page { width: 5.5in; height: 8.5in; }
+/* Small cut marks at the middle of the top and bottom edges. */
+.sheet::before, .sheet::after { content: ""; position: absolute; left: calc(5.5in - 0.5px); width: 1px; height: 0.18in; background: #9DB5A0; }
+.sheet::before { top: 0; }
+.sheet::after { bottom: 0; }
+
+.sheet-single { page: single; width: 5.5in; height: 8.5in; overflow: hidden; break-after: page; }
+.sheet-single .page { width: 5.5in; height: 8.5in; }
+
+.sheet:last-child, .sheet-single:last-child { break-after: auto; }

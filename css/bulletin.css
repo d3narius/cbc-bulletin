@@ -1,0 +1,171 @@
+/*
+  Bulletin design: "Sage Modern".
+  Each page is half-letter (5.5in x 8.5in = 528 x 816 CSS px).
+  Text sizes are in em so the fit check can shrink a crowded page by
+  changing --fit on .page (1 = normal size).
+  To restyle: change the variables below first.
+*/
+.page {
+  --ink: #25302A;
+  --muted: #5C6660;
+  --accent: #3F5A46;
+  --accent-2: #5B7A62;
+  --band: #EEF3EC;
+  --band-line: #9DB5A0;
+  --rule: #E3E9E2;
+  --display: 'Marcellus', 'Lora', Georgia, serif;
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+  --fit: 1;
+
+  width: 528px;
+  height: 816px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: calc(13px * var(--fit));
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.page h1, .page h2, .page p { margin: 0; }
+.page .m { color: var(--muted); }
+.page b { font-weight: 600; }
+
+/* ---------- Front ---------- */
+.b-header {
+  background: var(--band);
+  padding: 34px 44px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  border-bottom: 2px solid var(--band-line);
+}
+.b-logo { width: 230px; height: auto; display: block; }
+.b-month {
+  margin-top: 12px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 3.077em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.b-month .year { color: var(--accent-2); }
+.b-verse {
+  max-width: 180px;
+  text-align: right;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.962em;
+  line-height: 1.4;
+  color: #4A5650;
+}
+.b-verse .ref {
+  display: block;
+  font-style: normal;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.88em;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.b-body {
+  padding: 20px 44px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+.b-h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.231em;
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+.b-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
+  line-height: 1.4;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.b-row > b { white-space: nowrap; }
+.b-speakers {
+  display: grid;
+  grid-template-columns: 52px 1fr 1fr;
+  gap: 0 10px;
+  line-height: 1.4;
+}
+.b-speakers .label {
+  font-size: 0.846em;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 3px;
+}
+.b-speakers .cell { border-top: 1px solid var(--rule); padding: 4px 0; }
+.b-footnote { margin-top: auto; font-size: 0.923em; color: var(--muted); }
+
+/* ---------- Back ---------- */
+.b-top {
+  padding: 32px 44px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.b-signup {
+  background: var(--band);
+  border-radius: 6px;
+  padding: 10px 14px;
+  line-height: 1.4;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.b-signup svg { flex: none; margin-top: 1px; }
+.b-note { line-height: 1.4; }
+.b-people { font-size: 0.962em; line-height: 1.4; }
+.b-people + .b-people { margin-top: -4px; }
+.b-email { font-size: 0.92em; color: var(--muted); }
+.b-footer {
+  margin-top: auto;
+  background: var(--band);
+  border-top: 2px solid var(--band-line);
+  padding: 14px 44px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+}
+.b-contact { flex: 1; line-height: 1.45; font-size: 0.962em; }
+.b-contact .b-logo { width: 190px; margin-bottom: 6px; }
+.b-qr {
+  width: 78px;
+  height: 78px;
+  background: #FFFFFF;
+  border: 1px solid var(--band-line);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.b-qr svg { width: 100%; height: 100%; display: block; }
+.b-health {
+  flex-basis: 100%;
+  border-top: 1px solid #C9D8CB;
+  padding-top: 8px;
+  text-align: center;
+  font-size: 0.962em;
+  color: var(--accent);
+}
+.b-empty { color: var(--muted); font-style: italic; }

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Privacy: this page may load files only from its own site and may not connect anywhere else. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>CBC Bulletin</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/bulletin.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+<script src="vendor/qrcode.js" defer></script>
+<script src="js/church.js" defer></script>
+<script src="js/template.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-title">
+    <img src="img/cbc-logo.svg" alt="CBC Community Bible Chapel" class="bar-logo">
+    <span>Bulletin maker</span>
+  </div>
+  <div class="bar-actions">
+    <label class="file-btn">Open entries
+      <input type="file" id="open-entries" accept="application/json,.json">
+    </label>
+    <button type="button" id="save-entries">Save entries</button>
+    <button type="button" id="save-pdf" class="primary">Save PDF</button>
+  </div>
+</header>
+
+<main class="layout">
+  <form id="form" class="form" autocomplete="off" novalidate>
+    <p class="privacy">Everything you type stays in this browser tab. Nothing is sent or stored. Use <b>Save entries</b> to keep a copy on your own computer.</p>
+
+    <fieldset>
+      <legend>Month</legend>
+      <div class="grid2">
+        <label>Bulletin month <input type="month" id="month" required></label>
+        <label>Print layout
+          <select id="layout">
+            <option value="2up">2 copies per letter sheet</option>
+            <option value="single">Single copy (half-letter pages)</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" id="fill-example" class="link">Fill with example text</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Speakers</legend>
+      <div id="sundays"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend id="this-month-legend">Events this month</legend>
+      <div id="this-month" class="rows"></div>
+      <button type="button" class="add" data-add="thisMonth">Add event</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Coming up</legend>
+      <div id="upcoming" class="rows"></div>
+      <button type="button" class="add" data-add="upcoming">Add event</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Elders</legend>
+      <div id="elders" class="rows"></div>
+      <button type="button" class="add" data-add="elders">Add elder</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Deacons</legend>
+      <div id="deacons" class="rows"></div>
+      <button type="button" class="add" data-add="deacons">Add deacon</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Optional</legend>
+      <label>Verse for this month <span class="hint">(leave blank for the usual verse)</span>
+        <textarea id="verse-text" rows="2"></textarea></label>
+      <label>Verse reference <input type="text" id="verse-ref"></label>
+      <label>Extra note on the back <input type="text" id="extra-note"></label>
+    </fieldset>
+  </form>
+
+  <section class="preview-wrap" aria-label="Preview">
+    <div id="fit-status" class="fit" role="status" aria-live="polite"></div>
+    <div id="preview" class="preview"></div>
+    <p class="print-tip">In the print dialog choose <b>Save as PDF</b>. To print: double-sided, <b>flip on short edge</b>, then cut each sheet down the middle.</p>
+  </section>
+</main>
+
+<div id="print-root" class="print-root" aria-hidden="true"></div>
+</body>
+</html>
