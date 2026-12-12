@@ -206,8 +206,17 @@
     const rf = fit(front);
     const rb = fit(back);
     showFit(rf, rb);
+    sizePreview();
     buildPrint(front, back);
     document.title = 'CBC Bulletin ' + state.month;
+  }
+
+  // Size the preview pages to the screen: 75% on a computer, smaller on a phone.
+  function sizePreview() {
+    const preview = $('#preview');
+    const w = preview.clientWidth;
+    const scale = Math.max(0.3, Math.min(0.75, w / 528));
+    preview.style.setProperty('--pv-scale', scale.toFixed(3));
   }
 
   function wrapPreview(page, label) {
@@ -377,6 +386,8 @@
     window.addEventListener('beforeunload', (e) => {
       if (hasEntries()) { e.preventDefault(); e.returnValue = ''; }
     });
+
+    if (window.ResizeObserver) new ResizeObserver(sizePreview).observe($('#preview'));
 
     // Fonts must be loaded before measuring, or the fit check is wrong.
     document.fonts.ready.then(renderPreview);

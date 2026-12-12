@@ -63,18 +63,37 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px s
 .fit.ok { background: var(--band); color: var(--accent); }
 .fit.warn { background: #FFF6E0; color: #6B4E00; }
 .fit.bad { background: #FBEAEA; color: #8A2B2B; }
-.preview { display: flex; flex-wrap: wrap; gap: 20px; }
+.preview { --pv-scale: 0.75; display: flex; flex-wrap: wrap; gap: 20px; }
 .pv { margin: 0; }
-.pv-box { width: 396px; height: 612px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.12); background: #FFFFFF; }
-.pv-box .page { transform: scale(0.75); transform-origin: 0 0; }
+.pv-box { width: calc(528px * var(--pv-scale)); height: calc(816px * var(--pv-scale)); overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.12); background: #FFFFFF; }
+.pv-box .page { transform: scale(var(--pv-scale)); transform-origin: 0 0; }
 .pv figcaption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 6px; }
 .print-tip { font-size: 13px; color: var(--muted); max-width: 812px; line-height: 1.4; }
 
 .print-root { display: none; }
 
+/* Tablet and smaller: form and preview stack, nothing sticks except the button bar. */
+@media (max-width: 1000px) {
+  .form { max-width: none; }
+  .preview-wrap { position: static; flex-basis: 100%; }
+  .preview { justify-content: center; }
+}
+
+/* Phone */
 @media (max-width: 640px) {
+  .bar { position: static; padding: 10px 12px; }
+  .bar-logo { height: 24px; }
+  .bar-title { font-size: 16px; }
+  .bar-actions { width: 100%; }
+  .bar-actions button, .file-btn { flex: 1 1 auto; justify-content: center; padding: 8px 10px; }
+  .layout { padding: 12px; gap: 16px; }
+  fieldset { padding: 10px 10px 12px; }
+  /* 16px stops iPhones from zooming in when a box is tapped. */
+  input[type=text], input[type=month], select, textarea { font-size: 16px; min-height: 40px; }
   .grid2 { grid-template-columns: 1fr; }
-  .row-event { flex-wrap: wrap; }
+  .row-event, .row-person { flex-wrap: wrap; }
   .w-date, .w-title, .w-details { flex: 1 1 100%; }
-  .preview-wrap { position: static; }
+  .w-name, .w-role { flex: 1 1 calc(100% - 50px); }
+  .remove { width: 40px; height: 40px; }
+  .preview { gap: 12px; }
 }
