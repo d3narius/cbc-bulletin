@@ -13,8 +13,9 @@ body > *:not(.print-root) { display: none !important; }
 
 .sheet { page: twoup; width: 11in; height: 8.5in; display: flex; position: relative; overflow: hidden; break-after: page; }
 .sheet .page { width: 5.5in; height: 8.5in; }
-/* Small cut marks at the middle of the top and bottom edges. */
-.sheet::before, .sheet::after { content: ""; position: absolute; left: calc(5.5in - 0.5px); width: 1px; height: 0.18in; background: #9DB5A0; }
+/* Small cut marks at the middle of the top and bottom edges, drawn above the
+   pages so the green header and footer bands do not hide them. */
+.sheet::before, .sheet::after { content: ""; position: absolute; left: calc(5.5in - 0.5px); width: 1px; height: 0.18in; background: #5C6660; z-index: 2; }
 .sheet::before { top: 0; }
 .sheet::after { bottom: 0; }
 
