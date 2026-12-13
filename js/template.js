@@ -24,9 +24,19 @@
 
   function filled(s) { return typeof s === 'string' && s.trim() !== ''; }
 
+  // The designs the page can print. The key is saved in the entries file.
+  const DESIGNS = {
+    ivory: { name: 'A · Classic Ivory', logo: 'img/cbc-logo-ivory.svg' },
+    sage: { name: 'B · Sage Modern', logo: 'img/cbc-logo.svg' },
+    frame: { name: 'D · Chapel Frame', logo: 'img/cbc-logo-navy.svg' }
+  };
+  const DEFAULT_DESIGN = 'sage';
+  let current = DEFAULT_DESIGN;
+  function design(s) { return DESIGNS[s && s.design] ? s.design : DEFAULT_DESIGN; }
+
   function logo() {
     const img = h('img.b-logo');
-    img.src = 'img/cbc-logo.svg';
+    img.src = DESIGNS[current].logo;
     img.alt = 'CBC Community Bible Chapel';
     return img;
   }
@@ -39,7 +49,7 @@
     svg.setAttribute('aria-hidden', 'true');
     const p = document.createElementNS(SVG_NS, 'path');
     p.setAttribute('d', 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3');
-    p.setAttribute('stroke', '#3F5A46');
+    p.setAttribute('stroke', 'currentColor');
     p.setAttribute('stroke-width', '1.5');
     p.setAttribute('fill', 'none');
     p.setAttribute('stroke-linecap', 'round');
@@ -87,6 +97,7 @@
 
   // ---------------- Front ----------------
   function renderFront(s, church) {
+    current = design(s);
     const mp = monthParts(s.month);
     const verseText = filled(s.verseText) ? s.verseText.trim() : church.verse.text;
     // A custom verse uses its own reference; otherwise the usual verse and reference.
@@ -116,7 +127,7 @@
     const body = h('div.b-body', schedule, speakers, weekly);
     // The footnote is a page footer: it stays at the bottom however full the page is.
     const foot = h('p.b-footnote', church.footnote);
-    const page = h('div.page.page-front', header, body, foot);
+    const page = h('div.page.page-front.t-' + current, header, body, foot);
     page.setAttribute('aria-label', 'Front');
     return page;
   }
@@ -136,6 +147,7 @@
   }
 
   function renderBack(s, church) {
+    current = design(s);
     const mp = monthParts(s.month);
     const top = h('div.b-top');
 
@@ -172,10 +184,10 @@
       qrCol,
       h('p.b-health', church.healthNote));
 
-    const page = h('div.page.page-back', top, footer);
+    const page = h('div.page.page-back.t-' + current, top, footer);
     page.setAttribute('aria-label', 'Back');
     return page;
   }
 
-  window.BulletinTemplate = { renderFront, renderBack, MONTHS, MON };
+  window.BulletinTemplate = { renderFront, renderBack, MONTHS, MON, DESIGNS, DEFAULT_DESIGN };
 })();

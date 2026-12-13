@@ -8,8 +8,7 @@
   const $ = (sel) => document.querySelector(sel);
 
   const MIN_FIT = 0.92; // 13px base x 0.92 = 12px = 9pt, the smallest type we allow
-  const ENTRIES_VERSION = 1;
-
+  
   // ---------- State ----------
   function blankEvent() { return { date: '', title: '', details: '' }; }
 
@@ -40,6 +39,7 @@
 
   let state = {
     month: nextMonth(),
+    design: T.DEFAULT_DESIGN,
     layout: '2up',
     sundays: [],
     thisMonth: [blankEvent()],
@@ -162,6 +162,7 @@
   function renderForm() {
     $('#month').value = state.month;
     $('#layout').value = state.layout;
+    $('#design').value = state.design;
     $('#verse-text').value = state.verseText;
     $('#verse-ref').value = state.verseRef;
     $('#extra-note').value = state.extraNote;
@@ -268,13 +269,14 @@
   }
 
   // ---------- Entries file (kept on the user's own computer) ----------
-  function saveEntries() {
-    const data = { app: 'cbc-bulletin', version: ENTRIES_VERSION, savedAt: new Date().toISOString(), ...state };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  function exportEntries() {
+    const monthName = T.MONTHS[Number(state.month.split('-')[1]) - 1];
+    const text = window.BulletinEntries.toText(state, monthName);
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `cbc-bulletin-entries-${state.month}.json`;
+    a.download = `cbc-bulletin-${state.month}.txt`;
     document.body.append(a);
     a.click();
     a.remove();
@@ -284,30 +286,47 @@
   const str = (v) => (typeof v === 'string' ? v.slice(0, 500) : '');
   const list = (v, fn, max = 40) => (Array.isArray(v) ? v.slice(0, max).map(fn) : []);
 
-  function openEntries(file) {
+  // Puts imported entries into the form. Everything is re-checked here, since
+  // a file can say anything.
+  function applyEntries(d) {
+    const month = /^\d{4}-\d{2}$/.test(d.month || '') ? d.month : state.month;
+    state = {
+      month,
+      design: T.DESIGNS[d.design] ? d.design : state.design,
+      layout: d.layout === 'single' ? 'single' : '2up',
+      sundays: [],
+      thisMonth: list(d.thisMonth, e => ({ date: str(e.date), title: str(e.title), details: str(e.details) })),
+      upcoming: list(d.upcoming, e => ({ date: str(e.date), title: str(e.title), details: str(e.details) })),
+      elders: list(d.elders, p => ({ name: str(p.name) })),
+      deacons: list(d.deacons, p => ({ name: str(p.name), role: str(p.role) })),
+      verseText: str(d.verseText), verseRef: str(d.verseRef), extraNote: str(d.extraNote),
+    };
+    if (!state.thisMonth.length) state.thisMonth.push(blankEvent());
+    if (!state.upcoming.length) state.upcoming.push(blankEvent());
+    if (!state.elders.length) state.elders.push({ name: '' });
+    if (!state.deacons.length) state.deacons.push({ name: '', role: '' });
+    state.sundays = list(d.sundays, s => ({
+      date: str(s.date), fbhPassage: str(s.fbhPassage), fbhSpeaker: str(s.fbhSpeaker),
+      evePassage: str(s.evePassage), eveSpeaker: str(s.eveSpeaker), eveNone: Boolean(s.eveNone),
+    }), 6);
+    setMonth(month);
+    renderForm();
+    renderPreview();
+  }
+
+  function importEntries(file) {
     const reader = new FileReader();
     reader.onload = () => {
-      let d;
-      try { d = JSON.parse(reader.result); } catch { return alertFit('That file could not be read. Choose a file saved with Save entries.'); }
-      if (!d || d.app !== 'cbc-bulletin') return alertFit('That file was not saved by this page.');
-      const month = /^\d{4}-\d{2}$/.test(d.month) ? d.month : state.month;
-      state = {
-        month,
-        layout: d.layout === 'single' ? 'single' : '2up',
-        sundays: [],
-        thisMonth: list(d.thisMonth, e => ({ date: str(e.date), title: str(e.title), details: str(e.details) })),
-        upcoming: list(d.upcoming, e => ({ date: str(e.date), title: str(e.title), details: str(e.details) })),
-        elders: list(d.elders, p => ({ name: str(p.name) })),
-        deacons: list(d.deacons, p => ({ name: str(p.name), role: str(p.role) })),
-        verseText: str(d.verseText), verseRef: str(d.verseRef), extraNote: str(d.extraNote),
-      };
-      state.sundays = list(d.sundays, s => ({
-        date: str(s.date), fbhPassage: str(s.fbhPassage), fbhSpeaker: str(s.fbhSpeaker),
-        evePassage: str(s.evePassage), eveSpeaker: str(s.eveSpeaker), eveNone: Boolean(s.eveNone),
-      }), 6);
-      setMonth(month);
-      renderForm();
-      renderPreview();
+      const text = String(reader.result || '');
+      if (/^\s*\{/.test(text)) {
+        // Older files saved as JSON.
+        let d;
+        try { d = JSON.parse(text); } catch { return alertFit('That file could not be read. Choose a file made with Export.'); }
+        if (!d || d.app !== 'cbc-bulletin') return alertFit('That file was not made by this page.');
+        return applyEntries(d);
+      }
+      try { applyEntries(window.BulletinEntries.fromText(text)); }
+      catch { alertFit('That file was not made by this page. Choose a file made with Export.'); }
     };
     reader.readAsText(file);
   }
@@ -364,6 +383,7 @@
       if (/^\d{4}-\d{2}$/.test(e.target.value)) { setMonth(e.target.value); renderForm(); schedule(); }
     });
     $('#layout').addEventListener('change', (e) => { state.layout = e.target.value; schedule(); });
+    $('#design').addEventListener('change', (e) => { state.design = T.DESIGNS[e.target.value] ? e.target.value : T.DEFAULT_DESIGN; schedule(); });
     $('#verse-text').addEventListener('input', (e) => { state.verseText = e.target.value; schedule(); });
     $('#verse-ref').addEventListener('input', (e) => { state.verseRef = e.target.value; schedule(); });
     $('#extra-note').addEventListener('input', (e) => { state.extraNote = e.target.value; schedule(); });
@@ -376,10 +396,10 @@
       });
     }
     $('#fill-example').addEventListener('click', fillExample);
-    $('#save-entries').addEventListener('click', saveEntries);
-    $('#open-entries').addEventListener('change', (e) => {
+    $('#export-entries').addEventListener('click', exportEntries);
+    $('#import-entries').addEventListener('change', (e) => {
       const f = e.target.files && e.target.files[0];
-      if (f) openEntries(f);
+      if (f) importEntries(f);
       e.target.value = '';
     });
     $('#save-pdf').addEventListener('click', () => { renderPreview(); window.print(); });

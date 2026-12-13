@@ -140,7 +140,7 @@
   gap: 12px;
   align-items: flex-start;
 }
-.b-signup svg { flex: none; margin-top: 1px; }
+.b-signup svg { flex: none; margin-top: 1px; color: var(--accent); }
 .b-note { line-height: 1.4; }
 .b-people { font-size: 0.962em; line-height: 1.4; }
 .b-people + .b-people { margin-top: -4px; }
