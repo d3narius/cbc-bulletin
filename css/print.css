@@ -14,12 +14,13 @@ body > *:not(.print-root) { display: none !important; }
 .sheet { page: twoup; width: 11in; height: 8.5in; display: flex; position: relative; overflow: hidden; break-after: page; }
 .sheet .page { width: 5.5in; height: 8.5in; }
 /* Cut marks at the middle of the top and bottom edges. Drawn as a border, not
-   a background, so they print even when "Background graphics" is off. They are
-   0.4in long because most printers can't print the outer ~1/6in of the sheet. */
+   a background, so they print even when "Background graphics" is off. Light gray
+   and dotted so a slightly off cut doesn't show. 0.3in long: most printers
+   can't print the outer ~1/6in, so about 1/8in of each mark shows on paper. */
 .sheet::before, .sheet::after {
   content: ""; position: absolute; z-index: 2;
-  left: calc(5.5in - 0.5pt); width: 0; height: 0.4in;
-  border-left: 1pt solid #5C6660;
+  left: calc(5.5in - 0.5pt); width: 0; height: 0.3in;
+  border-left: 1pt dotted #B4B8B5;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
 .sheet::before { top: 0; }
