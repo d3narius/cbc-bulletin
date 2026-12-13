@@ -10,7 +10,7 @@
   --accent-2: #6E5632;
   --rule: #E6DCC6;
   --line: #CDBB98;
-  background: #FBF8F1;
+  background: #FFFFFF; /* no page fill: print on cream or ivory paper for the ivory look */
   font-family: 'EB Garamond', Georgia, serif;
   font-size: calc(13.5px * var(--fit));
 }

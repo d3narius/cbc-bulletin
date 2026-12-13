@@ -30,9 +30,11 @@ It prints as half-letter, two copies side by side on a letter sheet.
 7. Optionally click **Export** to keep this month's entries for next time.
 
 Paper: HP Premium 24 lb letter works well, since it is heavy enough that the
-back doesn't show through. Most office printers leave a small white edge
-(about 1/6 inch) even with margins set to none, so background colors stop just
-short of the paper edge. That is expected.
+back doesn't show through. No design fills the whole page with color:
+A prints on white, so use cream or ivory paper for that look; B has green bands
+at the top of the front and the bottom of the back; D is white with a frame.
+Most office printers leave a small white edge (about 1/6 inch), so B's bands
+stop just short of the paper edge. That is expected.
 
 ## The exported text file
 
