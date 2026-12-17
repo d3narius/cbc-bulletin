@@ -5,17 +5,19 @@
   inside it.
 */
 .page.t-frame {
-  --ink: #20262E;
-  --muted: #555B63;
+  --ink: #141A22;
+  --muted: #39404A;
   --accent: #22395A;
   --accent-2: #22395A;
-  --rule: #DDE3EA;
+  --rule: #C9D2DD;
   --line: #8DA0B8;
   --band: #EEF2F7;
   background: #FFFFFF;
   font-family: 'Crimson Pro', Georgia, serif;
+  font-weight: 500; /* regular weight looks thin and fuzzy on inkjet paper */
   font-size: calc(14px * var(--fit));
 }
+.t-frame b, .t-frame .b-h2, .t-frame .b-speakers .label { font-weight: 600; }
 .page.t-frame::before {
   content: "";
   position: absolute;

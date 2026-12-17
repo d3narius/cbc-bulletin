@@ -7,6 +7,7 @@
   const T = window.BulletinTemplate;
   const $ = (sel) => document.querySelector(sel);
 
+  const MAX_FIT = 1.2; // text may grow up to 120% to fill empty space
   const MIN_FIT = 0.92; // 13px base x 0.92 = 12px = 9pt, the smallest type we allow
   
   // ---------- State ----------
@@ -188,9 +189,18 @@
   function overflows(page) { return page.scrollHeight > page.clientHeight + 1; }
 
   // Shrink type in small steps until the page fits, down to MIN_FIT.
-  function fit(page) {
+  function fit(page, max = MAX_FIT) {
     let f = 1;
     page.style.setProperty('--fit', f);
+    if (!overflows(page)) {
+      // Room to spare: grow in small steps, then step back once it overflows.
+      while (f < max - 0.001) {
+        const next = Math.min(max, +(f + 0.01).toFixed(2));
+        page.style.setProperty('--fit', next);
+        if (overflows(page)) { page.style.setProperty('--fit', f); break; }
+        f = next;
+      }
+    }
     while (overflows(page) && f > MIN_FIT + 0.001) {
       f = Math.max(MIN_FIT, +(f - 0.01).toFixed(2));
       page.style.setProperty('--fit', f);
@@ -204,8 +214,13 @@
     const preview = $('#preview');
     preview.replaceChildren(wrapPreview(front, 'Front'), wrapPreview(back, 'Back'));
 
-    const rf = fit(front);
-    const rb = fit(back);
+    let rf = fit(front);
+    let rb = fit(back);
+    // When both sides grew, use the smaller size on both so they match.
+    if (rf.fit > 1 && rb.fit > 1 && rf.fit !== rb.fit) {
+      const m = Math.min(rf.fit, rb.fit);
+      rf = fit(front, m); rb = fit(back, m);
+    }
     showFit(rf, rb);
     sizePreview();
     buildPrint(front, back);

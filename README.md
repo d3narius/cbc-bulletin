@@ -24,7 +24,8 @@ It prints as half-letter, two copies side by side on a letter sheet.
    B Sage Modern or D Chapel Frame). The month's Sundays are listed automatically.
 2. Click **Import** to load a file you exported earlier, if you have one.
 3. Fill in speakers, this month's events, upcoming events, elders and deacons.
-4. Check the preview. The bar above it says whether both sides fit.
+4. Check the preview. The bar above it says whether both sides fit. Text grows
+   (up to 120%) to fill empty space, and shrinks when a page is crowded.
 5. Click **Save PDF**, then choose **Save as PDF** in the print dialog.
 6. Print double-sided, **flip on short edge**, and cut each sheet down the middle.
 7. Optionally click **Export** to keep this month's entries for next time.

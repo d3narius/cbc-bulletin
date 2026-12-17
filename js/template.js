@@ -30,7 +30,7 @@
     sage: { name: 'B · Sage Modern', logo: 'img/cbc-logo.svg' },
     frame: { name: 'D · Chapel Frame', logo: 'img/cbc-logo-navy.svg' }
   };
-  const DEFAULT_DESIGN = 'sage';
+  const DEFAULT_DESIGN = 'frame';
   let current = DEFAULT_DESIGN;
   function design(s) { return DESIGNS[s && s.design] ? s.design : DEFAULT_DESIGN; }
 
