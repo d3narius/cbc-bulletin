@@ -11,8 +11,7 @@ window.CHURCH = {
     { "time": "9:30 am",  "event": "Breaking of Bread" },
     { "time": "10:30 am", "event": "Coffee Break" },
     { "time": "11:15 am", "event": "Family Bible Hour / Sunday School", "note": "ends 12:30 pm" },
-    { "time": "1:00 pm",  "event": "Potluck Lunch", "note": "1st Sunday of the month" },
-    { "time": "5:30 pm",  "event": "Evening Service*", "note": "none on 1st Sunday" }
+    { "time": "5:30 pm",  "event": "Evening Service*" }
   ],
   "weekly": [
     { "day": "Tuesday",   "event": "Women’s Bible Study", "details": "6 pm dinner, 7 pm study · Bethesda" },

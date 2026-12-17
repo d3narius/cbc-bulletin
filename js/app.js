@@ -186,7 +186,15 @@
     pending = requestAnimationFrame(renderPreview);
   }
 
-  function overflows(page) { return page.scrollHeight > page.clientHeight + 1; }
+  // A page overflows if it is taller than the paper, or if a section's content
+  // spills past its box (e.g. into the footnote below it).
+  function overflows(page) {
+    if (page.scrollHeight > page.clientHeight + 1) return true;
+    for (const el of page.querySelectorAll('.b-body, .b-top')) {
+      if (el.scrollHeight > el.clientHeight + 1) return true;
+    }
+    return false;
+  }
 
   // Shrink type in small steps until the page fits, down to MIN_FIT.
   function fit(page, max = MAX_FIT) {
